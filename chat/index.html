@@ -1,0 +1,602 @@
+<!DOCTYPE html><html><head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="keywords" content>
+  <meta name="description" content="ChatGPT ning o'zbekcha analogi. Model muallifi: openai.com">
+  <meta name="author" content="Wlaneakia">
+      <link href="https://fonts.googleapis.com/css2?family=Inder&amp;display=swap" rel="stylesheet">
+      <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+      <script src="js/axios.min.js"></script>
+
+	<title>Chat | milli.ai</title>
+
+<style type="text/css">
+
+	*{
+
+        font-weight: normal;
+  }
+
+body {
+
+  background-color: black!important;
+  background: url(images/galaxy.jpg);
+  background-size: cover;
+  background-repeat: no-repeat;
+
+ }
+
+
+body {
+  margin: 0;
+  box-shadow: inset 0px 0px 22px rgba(255, 255, 255, 0.25);
+
+
+}
+
+
+
+
+.logodesign {
+    color: #000AFF;
+
+}
+
+
+
+main {
+  max-width: 1200px;
+  margin: auto;
+  height: 100vh;
+  font-family: 'Inder', sans-serif;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+/*  outline: 0.1px solid rgba(255, 255, 255, 0.498);*/
+/*  box-shadow: inset 0px 0px 22px rgba(255, 255, 255, 0.25);*/
+
+
+}
+
+.chat-box-container {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  height: 0;
+  color: #ffffff;
+
+
+
+}
+.chat-box-container a {
+  font-family: 'Inder', sans-serif;
+  font-size: 20px;
+}
+
+.chat-box-header {
+  margin: 0;
+  letter-spacing: 2px;
+  position: relative;
+  text-align: center;
+  padding: 10px 10px;
+
+}
+
+#chat-box {
+  margin: 0px 10px 0px 10px;
+
+  flex-grow: 1;
+  overflow-y: scroll;
+  max-width: 1200px;
+
+}
+
+#chat-box::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+
+#chat-box::-webkit-scrollbar-thumb {
+  background-color: rgba(217, 217, 217, 0.1); 
+
+}
+
+#chat-box::-webkit-scrollbar-track {
+  background-color: none; 
+}
+
+#chat-box p {
+  margin: 0;
+  padding: 10px;
+  color: #ffffff;
+}
+
+
+.ai-person-container {
+  display: block;
+  overflow: auto;
+  
+}
+
+.ai,
+.person {
+  overflow: auto;
+  margin: 5px;
+  border: none;
+  padding: 10px;
+  display: inline-block;
+  max-width: 1000px;
+}
+
+.ai {
+  text-align: left;
+  margin-right: 36px;
+
+  backdrop-filter: blur(12.5px);
+  box-shadow: inset 0px 0px 22px rgba(255, 255, 255, 0.25);
+  float: left;
+  border: none;
+
+  border-radius: 12px 12px 12px 0px;
+  font-size: 16px;
+  line-height: 1.5;
+
+
+}
+
+.person {
+  text-align: left;
+  margin-left: 36px;
+
+  backdrop-filter: blur(12.5px);
+  box-shadow: inset 0px 0px 22px rgba(255, 255, 255, 0.25);
+  float: right;
+  border: none;
+
+  border-radius: 12px 12px 0px 12px;
+  font-size: 16px;
+  line-height: 1.5;
+
+  
+}
+
+.ai-date,
+.person-date {
+  font-family: sans-serif;
+  clear: both;
+  font-weight: 100;
+  font-family:  sans-serif;
+}
+
+.ai-date {
+  float: left;
+  margin-left: 0px;
+}
+
+.person-date {
+  float: right;
+  margin-right: 0px;
+}
+
+.chat-input-container {
+  position: relative;
+  height: 70px;
+  width: 100%;
+
+  bottom: 0;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  display: flex;
+}
+
+.chat-input {
+  height: 40px;
+
+  display: flex;
+  flex-grow: 1;
+  padding: 5px 10px 5px 10px;
+  margin: 0 0px 10px 10px;
+
+  border: none;
+  border-radius: 20px 0 0 20px;
+  font-family: sans-serif;
+
+}
+
+.chat-input:focus {
+  outline: 0;
+}
+
+.chat-submit {
+  width: 70px;
+  height: 60px;
+  padding: 5px 5px 5px 5px;
+  margin: 0 10px 10px 0px;
+  border: none;
+  border-radius: 0 20px 20px 0;
+  background: rgba(217, 217, 217, 0.1);
+  box-shadow: inset -27px -2px 43px #C10198, inset 7px -9px 14px #0DE0F9;
+  backdrop-filter: blur(12.5px);
+  font-size: 25px;
+  color: #ffffff;
+}
+
+
+
+.chat-submit:focus {
+  outline: 0;
+}
+
+
+.chat-submit:hover {
+    box-shadow: inset -13px 42px 55px -39px #0DE0F9, inset 32px -26px 23px -28px #C10198;
+    cursor: pointer;
+    border-style: none;
+    transition: all .5s ease-in-out;
+}
+
+
+
+@media screen and (max-width: 480px) {
+  #chat-box p {
+    font-size: 15px;
+  }
+
+  .ai, .person {
+    font-size: 15px;
+  }
+  .chat-input {
+    width: 60%;
+    float: left;
+    font-size: 14px;
+  }
+  .chat-submit {
+    float: right;
+  }
+  .chat-box-container a {
+  font-family: 'Inder', sans-serif;
+  font-size: 20px;
+}
+
+}
+
+
+
+
+
+
+
+/*dropdown button cssi*/
+
+
+
+.chat-box-container::after .dropdown {
+  position: absolute;
+  display: inline-block;
+  border-radius: 12px;
+  padding: 0px 5px;
+
+
+
+}
+
+.selected-language {
+
+    box-shadow: inset -27px -2px 43px #C10198, inset 7px -9px 14px #0DE0F9; 
+
+    z-index: 1030;
+/*    background-filter: blur(12.5px);*/
+    color: #ffffff;
+    padding: 5px 10px;
+    width: 55px;
+
+    cursor: pointer;
+    margin: 0px;
+    font-size: 12px;
+
+    background: none;
+
+
+    border-radius: 20px;
+}
+
+
+
+
+
+.language-options {
+  position: absolute;
+  box-shadow: inset -27px -2px 43px #C10198, inset 7px -9px 14px #0DE0F9; 
+
+  z-index: 1030;
+  background-filter: blur(12.5px);
+  border-radius: 12px;
+  display: none;
+  z-index: 1;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  color: #ffffff;
+
+}
+
+.language-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  cursor: pointer;
+	text-align: center;
+  background-filter: blur(12.5px);
+  }
+
+.language-option:hover {
+/*  background-color: #f9f9f9;*/
+    border-radius: 12px;
+    background-filter: blur(12.5px);
+}
+
+
+
+.language-option span {
+  font-size: 14px;
+
+
+}
+
+.selected-language:hover {
+    box-shadow: inset -13px 42px 55px -39px #0DE0F9, inset 32px -26px 23px -28px #C10198;
+
+    border-style: none;
+    transition: all .5s ease-in-out;
+}
+
+
+.dropdown.open .language-options {
+  display: block;
+
+}
+
+
+
+
+
+.line-sec {
+    display: flex;
+    justify-content: center;
+    margin: 20px 10px 0px 10px;
+    z-index: 200;
+
+}
+
+.line {
+    outline: 0.1px solid rgba(255, 255, 255, 0.498);
+    width: 1115px;
+
+
+}
+
+
+
+
+
+
+
+
+
+
+/*so'rovnoma*/
+
+
+
+
+
+#content {
+
+  background: rgba(217, 217, 217, 0.1);
+  box-shadow: inset -27px -2px 43px #C10198, inset 7px -9px 14px #0DE0F9;
+  backdrop-filter: blur(12.5px);
+  position: fixed!important;
+  top: 30%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+
+  z-index: 1030;
+  border-radius: 20px;
+  
+
+
+  padding: 15px;
+  text-align: center;
+  display: none;
+}
+
+#content h1 {
+  margin-top: 20px;
+  margin-bottom: 20px;
+  font-size: 15px;
+  color: #ffffff;
+  font-family: 'Inder', sans-serif;
+}
+
+#redirect-btn {
+  padding: 2x 10px;
+}
+
+#close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  cursor: pointer;
+}
+
+
+
+
+.start-btn-sec {
+    display: flex;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    justify-content: center;
+
+}
+
+.start-btn {
+
+    font-weight: 400;
+
+    line-height: 32px;
+    text-align: center;
+    color: #FFFFFF;
+    border-style: none;
+    z-index: 1040;
+    border: 0;
+    cursor: pointer;
+    border-radius: 20px;
+    transition: all 0.5s;
+    background: rgba(217, 217, 217, 0.1);
+    box-shadow: inset -27px -2px 43px #C10198, inset 7px -9px 14px #0DE0F9;
+    backdrop-filter: blur(12.5px);
+
+
+
+}
+
+
+.start-btn:hover {
+    box-shadow: inset -13px 42px 55px -39px #0DE0F9, inset 32px -26px 23px -28px #C10198;
+
+    border-style: none;
+    transition: all .5s ease-in-out;
+}
+
+button:focus {
+  outline: none;
+}
+
+
+
+
+
+
+/*highlighting rangi*/
+
+
+
+::selection {
+  background-color: rgb(255 20 147 / 32%);
+
+  /* Kichik yozuvlar uchun qora rang */
+  color: #ffffff;
+
+}
+
+::-moz-selection {
+  background-color: rgb(255 20 147 / 32%); /* Kichik yozuvlar uchun qora rang Firefox uchun */
+  color: #ffffff;
+}
+
+
+
+
+
+
+
+
+
+</style>
+<script src="js/axios.min.js"></script>
+
+<script type="text/javascript">
+    document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+    });
+</script>
+
+</head>
+<body>
+
+
+
+
+<main id="main">
+  <div class="chat-box-container">
+
+   	<a style="text-decoration: none; color: #ffffff;" href="chat.html"><h1 class="chat-box-header">milli<span class="logodesign">.</span>ai</h1></a>
+
+
+
+      <center>
+
+        <div class="dropdown">
+            <div id="yangila" class="selected-language">
+
+                <span style="font-family: sans-serif;">Tozalash</span>
+
+            </div>
+        </div>
+
+      </center>
+
+
+  <div class="line-sec"><div class="line"></div></div> <!-- line 2 ta div -->
+
+
+  		<div id="chat-box" class="chat-box"></div>
+
+  </div> <!-- chat-box-container tugad -->
+
+
+
+<form id="chat-form">
+  <div class="chat-input-container">
+    <input class="chat-input" type="text" name="chat-input" id="chat-input" autocomplete="off" placeholder="Xabar">
+    <button class="chat-submit" name="submit" type="button">➤</button>
+  </div>
+</form>
+
+
+
+
+ </main> <!-- main tugad -->
+
+
+
+
+
+
+
+
+<!-- so'rovnoma -->
+
+<div id="overlay"></div>
+<div id="content">
+  <span id="close-btn" style="font-size: 15px; color: #ffffff">×</span>
+  <h1>So'rovnomaga 1 daqiqa vaqt ajratib saytimiz rivoji uchun o'z hissangizni qo'shing.</h1>
+  <div class="start-btn-sec">
+  <button class="start-btn" onclick="location.href='index.html'" style="font-size:15px;" id="redirect-btn">Ketdik</button>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="js/chatjs.js"></script>
+
+</div></body></html>
